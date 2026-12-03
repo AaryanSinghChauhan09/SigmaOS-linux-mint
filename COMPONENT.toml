@@ -3,3 +3,9 @@ name = "SigmaOS-linux-mint"
 version = "0.1.0"
 category = "reference"
 description = "SigmaOS Linux Mint — reference integration and compatibility layer"
+
+[consolidation]
+status = "consolidated"
+into = "SigmaOS-linux-userland"
+date = "2026-12-04"
+note = "Template scaffold merged into SigmaOS-linux-userland (sigma_hub family plan); repo archived (reversible via unarchive)."
