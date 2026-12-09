@@ -8,16 +8,16 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-linux-mint
 - **Description:** SigmaOS Linux Mint — reference integration and compatibility layer
-- **Implementation:** Rust crate — 2 source file(s), ~263 LOC
+- **Implementation:** Rust crate — 2 source file(s), ~384 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: add AI-AGENT-STATUS.md (generated working/connection status + agent rules) (7 minutes ago)
+- **Last commit:** Add linux-mint integration probe (binary/pkg-config/desktop detection) (3 hours ago)
 - **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-linux-mint.git
-- **Unpushed commits:** 3
+- **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** —
