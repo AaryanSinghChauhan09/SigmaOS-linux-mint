@@ -1,5 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 #![forbid(unsafe_code)]
-//! Linux Mint compatibility reference library
+//! SigmaOS desktop-derivative compatibility reference library.
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
