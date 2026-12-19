@@ -1,6 +1,6 @@
 ---
 name: sigmaos-linux-mint-maintenance
-description: Maintain SigmaOS-linux-mint (system): SigmaOS Linux Mint — reference integration and compatibility layer
+description: "Maintain SigmaOS-linux-mint (system): SigmaOS Linux Mint — reference integration and compatibility layer"
 ---
 
 # SigmaOS-linux-mint Maintenance & Parity Skill
