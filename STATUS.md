@@ -62,3 +62,11 @@ Architectural and reliability patterns inspired by mature open-source components
 1. Standardize `--json` + human CLI output, deterministic exit codes, and streaming zero-alloc I/O (ripgrep/git-cliff pattern).
 2. Add comprehensive CLI integration tests covering invalid flags, stdin/stdout pipes, and non-zero failure paths.
 3. Publish shell completions, manpages, and clean `wiki/` documentation.
+
+## Debian-Edition Readiness
+
+- [ ] As the Mint reference layer, keep its compatibility matrix current with
+      the Debian edition: every Mint behavior claimed here must state whether
+      it applies to trixie-sigmaos installs, the live image, or both.
+- [ ] Cross-link `SigmaOS-linux-debian` for packaging semantics and
+      `SigmaOS-apt-mint` for repository/pocket policy.
