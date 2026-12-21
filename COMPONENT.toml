@@ -9,3 +9,6 @@ status = "consolidated"
 into = "SigmaOS-linux-userland"
 date = "2026-12-04"
 note = "Template scaffold merged into SigmaOS-linux-userland (sigma_hub family plan); repo archived (reversible via unarchive)."
+
+[maturity]
+status = "implemented"
