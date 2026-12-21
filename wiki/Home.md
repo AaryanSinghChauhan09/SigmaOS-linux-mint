@@ -4,7 +4,7 @@ SigmaOS Linux Mint — reference integration and compatibility layer
 
 ## Overview
 
-`SigmaOS-linux-mint` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-linux-mint` — SigmaOS Linux Mint — reference integration and compatibility layer. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, tested code, and SigmaOS identity only.
 
