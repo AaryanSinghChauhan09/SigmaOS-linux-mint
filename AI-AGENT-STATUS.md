@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-linux-mint
 - **Description:** SigmaOS Linux Mint — reference integration and compatibility layer
-- **Implementation:** Rust crate — 2 source file(s), ~386 LOC
+- **Implementation:** Rust — 3 source file(s), ~410 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: regenerate README with status/consolidation info (2026-12-21)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
