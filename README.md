@@ -5,6 +5,12 @@
 - **Implementation:** Rust crate — 2 source file(s), ~386 non-empty LOC
 - **Tests:** `tests/` present
 
+## Status
+
+**consolidated** — consolidated into `SigmaOS-linux-userland`
+
+Template scaffold merged into SigmaOS-linux-userland (sigma_hub family plan); repo archived (reversible via unarchive).
+
 ## CLI
 
 ```
