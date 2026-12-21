@@ -70,3 +70,13 @@ Architectural and reliability patterns inspired by mature open-source components
       it applies to trixie-sigmaos installs, the live image, or both.
 - [ ] Cross-link `SigmaOS-linux-debian` for packaging semantics and
       `SigmaOS-apt-mint` for repository/pocket policy.
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `implemented`
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
