@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-linux-mint
 - **Description:** Linux Mint — reference integration and compatibility layer
-- **Implementation:** Rust — 3 source file(s), ~410 LOC + 1 shell script(s), ~79 LOC
+- **Implementation:** Rust — 3 source file(s), ~705 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Consolidated
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** chore(manifest): backfill language field (2026-12-23)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** Add Mint-class feature detection (parity scanner) (2026-12-24)
+- **Working tree:** clean
 
 ## Connection status
 
