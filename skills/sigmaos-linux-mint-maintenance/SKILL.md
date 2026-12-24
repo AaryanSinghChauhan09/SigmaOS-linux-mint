@@ -13,7 +13,7 @@ Use this skill whenever modifying `SigmaOS-linux-mint` code, tests, manifests, o
 |-------|-------|
 | **Name** | `SigmaOS-linux-mint` |
 | **Kebab** | `linux-mint` |
-| **Description** | SigmaOS Linux Mint — reference integration and compatibility layer |
+| **Description** | Linux Mint — reference integration and compatibility layer |
 | **Version** | 0.1.0 |
 | **Kind** | component |
 | **Category** | reference |

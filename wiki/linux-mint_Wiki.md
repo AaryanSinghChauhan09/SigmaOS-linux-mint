@@ -1,6 +1,6 @@
 # SigmaOS-linux-mint Component Wiki
 
-SigmaOS Linux Mint — reference integration and compatibility layer
+Linux Mint — reference integration and compatibility layer
 
 ## Overview
 

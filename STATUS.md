@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS Linux Mint — reference integration and compatibility layer
+- **Description:** Linux Mint — reference integration and compatibility layer
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-linux-mint` · Version `0.1.0` · Kind `component` · Category `reference`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

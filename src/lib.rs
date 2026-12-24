@@ -205,6 +205,173 @@ pub fn status_report() -> String {
     parts.join(" | ")
 }
 
+// ---------- mint-class feature detection ----------
+
+/// A Mint-class desktop capability probed by rootfs-relative paths.
+/// `candidates` are any-of paths; the feature counts as detected when at
+/// least one exists under the scanned root.
+pub struct FeatureProbe {
+    /// Stable feature identifier.
+    pub id: &'static str,
+    /// Human-readable title.
+    pub title: &'static str,
+    /// Rootfs-relative candidate paths (any-of).
+    pub candidates: &'static [&'static str],
+}
+
+/// Catalog of Mint-class capabilities expected on a SigmaOS Mint-track
+/// installation. Paths cover both `/`-rooted live systems and chroot/
+/// image trees when scanned with an explicit root.
+pub const MINT_FEATURES: &[FeatureProbe] = &[
+    FeatureProbe {
+        id: "update-policy",
+        title: "Update policy engine (stable/current channels)",
+        candidates: &[
+            "usr/bin/sigmaos-mintupdate",
+            "usr/bin/sigmaos_mintupdate",
+            "etc/sigmaos/mintupdate/policy.json",
+        ],
+    },
+    FeatureProbe {
+        id: "software-sources",
+        title: "Software source management",
+        candidates: &[
+            "etc/apt/sources.list.d/debian.sources",
+            "etc/apt/sources.list.d/sigmaos.sources",
+            "usr/bin/sigmaos-mintsources",
+            "usr/bin/sigmaos_mintsources",
+        ],
+    },
+    FeatureProbe {
+        id: "unattended-upgrades",
+        title: "Security-only unattended upgrades",
+        candidates: &[
+            "etc/apt/apt.conf.d/50unattended-upgrades",
+            "usr/bin/sigmaos-unattended-upgrades",
+        ],
+    },
+    FeatureProbe {
+        id: "backup-manager",
+        title: "Backup manager with integrity manifests",
+        candidates: &[
+            "usr/bin/sigmaos-mintbackup",
+            "usr/bin/sigmaos_mintbackup",
+            "usr/bin/sigmaos-backup-manager",
+        ],
+    },
+    FeatureProbe {
+        id: "timeshift-snapshots",
+        title: "Timeshift-style snapshots",
+        candidates: &[
+            "etc/apt/apt.conf.d/80sigmaos-timeshift-snapshot",
+            "etc/timeshift/timeshift.json",
+            "usr/bin/sigmaos-timeshift",
+        ],
+    },
+    FeatureProbe {
+        id: "system-doctor",
+        title: "System doctor / diagnostics",
+        candidates: &["usr/bin/sigmaos-doctor"],
+    },
+    FeatureProbe {
+        id: "welcome",
+        title: "First-run welcome flow",
+        candidates: &[
+            "usr/bin/sigmaos-welcome",
+            "etc/xdg/autostart/sigmaos-welcome.desktop",
+        ],
+    },
+    FeatureProbe {
+        id: "drivers",
+        title: "Driver manager",
+        candidates: &["usr/bin/sigmaos-mint-drivers", "usr/bin/sigmaos-drivers"],
+    },
+    FeatureProbe {
+        id: "locale",
+        title: "Locale/language configuration",
+        candidates: &["etc/default/locale", "usr/bin/sigmaos-mintlocale"],
+    },
+    FeatureProbe {
+        id: "printing",
+        title: "Printing (CUPS)",
+        candidates: &["etc/cups/cupsd.conf", "usr/sbin/cupsd"],
+    },
+    FeatureProbe {
+        id: "bluetooth",
+        title: "Bluetooth stack",
+        candidates: &["etc/bluetooth/main.conf", "usr/bin/sigmaos-bluetooth"],
+    },
+    FeatureProbe {
+        id: "firewall",
+        title: "Host firewall",
+        candidates: &["etc/ufw/ufw.conf", "etc/sigmaos/firewall"],
+    },
+    FeatureProbe {
+        id: "xfce-session",
+        title: "XFCE session (Mint-class desktop)",
+        candidates: &["usr/share/xsessions/xfce.desktop", "usr/bin/startxfce4"],
+    },
+];
+
+/// Detection result for one catalog feature.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
+pub struct FeatureStatus {
+    /// Feature identifier.
+    pub id: String,
+    /// Feature title.
+    pub title: String,
+    /// Whether at least one candidate path exists.
+    pub detected: bool,
+    /// Rootfs-relative paths that were found.
+    pub found: Vec<String>,
+}
+
+/// Aggregate parity report for a scanned root.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
+pub struct ParityReport {
+    /// Scanned root (as given).
+    pub root: String,
+    /// Number of detected features.
+    pub detected: usize,
+    /// Number of missing features.
+    pub missing: usize,
+    /// Per-feature statuses in catalog order.
+    pub features: Vec<FeatureStatus>,
+}
+
+/// Scan `root` for every catalog feature.
+pub fn scan_features(root: &std::path::Path) -> Vec<FeatureStatus> {
+    MINT_FEATURES
+        .iter()
+        .map(|f| {
+            let found: Vec<String> = f
+                .candidates
+                .iter()
+                .filter(|c| root.join(c).exists())
+                .map(|c| c.to_string())
+                .collect();
+            FeatureStatus {
+                id: f.id.to_string(),
+                title: f.title.to_string(),
+                detected: !found.is_empty(),
+                found,
+            }
+        })
+        .collect()
+}
+
+/// Build a full parity report for `root`.
+pub fn parity_report(root: &std::path::Path) -> ParityReport {
+    let features = scan_features(root);
+    let detected = features.iter().filter(|f| f.detected).count();
+    ParityReport {
+        root: root.display().to_string(),
+        detected,
+        missing: features.len() - detected,
+        features,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -298,5 +465,47 @@ mod tests {
         reg.register("item", "Item").unwrap();
         // Act / Assert
         assert_eq!(reg.get("item").unwrap().status, ComponentStatus::Inactive);
+    }
+
+    #[test]
+    fn test_scan_features_detects_present_paths_aaa() {
+        // Arrange — fixture root with two features present.
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        std::fs::create_dir_all(root.join("usr/bin")).unwrap();
+        std::fs::create_dir_all(root.join("etc/apt/sources.list.d")).unwrap();
+        std::fs::write(root.join("usr/bin/sigmaos-mintupdate"), "").unwrap();
+        std::fs::write(root.join("etc/apt/sources.list.d/debian.sources"), "").unwrap();
+
+        // Act
+        let features = scan_features(root);
+        let report = parity_report(root);
+
+        // Assert
+        assert_eq!(features.len(), MINT_FEATURES.len());
+        let update = features.iter().find(|f| f.id == "update-policy").unwrap();
+        assert!(update.detected);
+        assert_eq!(update.found, vec!["usr/bin/sigmaos-mintupdate"]);
+        let sources = features
+            .iter()
+            .find(|f| f.id == "software-sources")
+            .unwrap();
+        assert!(sources.detected);
+        assert_eq!(report.detected, 2);
+        assert_eq!(report.missing, MINT_FEATURES.len() - 2);
+    }
+
+    #[test]
+    fn test_scan_features_empty_root_reports_all_missing_aaa() {
+        // Arrange
+        let dir = tempfile::tempdir().unwrap();
+
+        // Act
+        let report = parity_report(dir.path());
+
+        // Assert
+        assert_eq!(report.detected, 0);
+        assert_eq!(report.missing, MINT_FEATURES.len());
+        assert!(report.features.iter().all(|f| !f.detected));
     }
 }
