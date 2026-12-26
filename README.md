@@ -1,8 +1,8 @@
 # SigmaOS-linux-mint
 
 - **Description:** Linux Mint — reference integration and compatibility layer
-- **Language:** Rust · **Maturity:** Consolidated
-- **Implementation:** Rust crate — 2 source file(s), ~386 non-empty LOC
+- **Language:** rust · **Maturity:** Consolidated
+- **Implementation:** Rust crate — 2 source file(s), ~650 non-empty LOC
 - **Tests:** `tests/` present
 
 ## Status
