@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: Linux Mint — reference integration and compatibility layer
- Linux Mint — reference integration and compatibility layer
+ SigmaOS component: Linux Mint — reference integration and compatibility layer
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
