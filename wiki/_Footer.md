@@ -1,0 +1,1 @@
+**SigmaOS-linux-mint** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-linux-mint) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-linux-mint/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
